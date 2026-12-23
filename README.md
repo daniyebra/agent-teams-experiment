@@ -1,86 +1,106 @@
-# Does a manager add anything over a third vote?
+# Does an AI team need a manager?
 
-Two AI workers do a calculation. A third one makes the final call. Is the team better when the third reads the workers' work first (a manager), or when it works alone without seeing them and the majority wins (a third vote)? Same models, same questions, same number of calls.
+Two AI agents each work out the same office calculation, such as a week's pay. A third agent settles the final answer. Should it read their work first and decide, like a **manager**? Or should it work alone without seeing theirs, so that the majority wins, like a **third vote**? Both cost three calls.
 
-This is the code and the full logs behind [How three AI agents made 65% fewer mistakes on 1,000 office tasks](https://afterhours-lab.pages.dev/lab/agent-teams/) on After Hours.
+Write-up: [How three AI agents made 65% fewer mistakes on 1,000 office tasks](https://afterhours-lab.pages.dev/lab/agent-teams/)
 
-**Result.** On 1,000 generated office calculations, the manager who read the workers' reasoning got 96.5% right and the blind third vote got 90.0%, a difference of 6.5 points (95% interval 5.1 to 8.0). A manager who saw only the workers' answers got 81.2%. [RESULTS.md](RESULTS.md) has the rest, including a follow-up in which the workers were given an outdated rule.
+## Results
 
-## Files
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/teams-dark.svg">
+  <img src="charts/teams-light.svg" alt="Accuracy of seven team setups on 1,000 cases. The manager who reads the working gets 96.5%, the blind third vote 90.0%.">
+</picture>
 
-| File | What it is |
-|---|---|
-| `RESULTS.md` | One-page summary of both experiments |
-| `FOLLOWUP.md` | Protocol of the follow-up |
-| `tasks.py` | Generates the cases and computes the answers |
-| `core.py` | Prompts, answer reading, team scoring, intervals |
-| `run.py`, `followup.py` | The two experiments. **Running them costs money** |
-| `report_tables.py` | Rebuilds the extra tables from the logs, with no model calls |
-| `questions.json`, `config.json` | The cases, and the models, hosts and budget |
-| `results-2026-12-22/` | Every answer, request and reply |
+- **The manager won by 6.5 points** (95% interval 5.1 to 8.0): 96.5% right against 90.0%. This was the one main comparison, fixed before the run.
+- **The manager needs to see the working.** Shown only the two answers, it dropped to 81.2%, below the vote.
+- **Three equals who read each other did best**, at 99.4%, with twice the calls and 2.2 times the cost.
 
-To check the numbers without spending anything, run `python3 report_tables.py`. It needs only Python 3.
+| Team | Calls | Correct | Cost per 1,000 cases |
+|---|---:|---:|---:|
+| One agent, one try | 1 | 76.2% | $0.53 |
+| One agent, three tries, majority | 3 | 83.7% | $1.57 |
+| **Two workers and a blind third vote** | 3 | **90.0%** | $1.59 |
+| Two workers and a manager who sees only their answers | 3 | 81.2% | $1.62 |
+| **Two workers and a manager who reads their working** | 3 | **96.5%** | $1.75 |
+| Three agents who recheck their own work, then vote | 6 | 94.0% | $3.32 |
+| Three equals who read each other, then vote | 6 | 99.4% | $3.89 |
 
-The rest of this page is the protocol.
+### What if both workers have an outdated rule?
 
-Protocol v2, frozen 22 December 2026 after verification and before any full-run answer. The summary above and the notes on where files are stored were added afterwards; the frozen copy is in `snapshots`. Not publicly preregistered.
+In a second experiment, 500 new cases gave both workers one rule from "last year", such as an old hotel limit. Only the manager had the current rules, and nobody warned it.
 
-## The teams
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/outdated-rule-dark.svg">
+  <img src="charts/outdated-rule-light.svg" alt="Accuracy on 500 cases. Alone 78.6%, with two outdated workers 85.9%, with one outdated worker 94.2%, with two current workers 97.0%.">
+</picture>
 
-Claude Haiku 5.5 (served by Anthropic), Gemini 3.1 Flash-Lite (Google Vertex) and DeepSeek V4.1 Flash 1214 (CoreWeave, fp8), all through OpenRouter. Each takes the lead role in turn and results are averaged. Default sampling settings. Hidden reasoning is off, so what an agent works out is what its colleagues can read. Results may not carry over to models that think before answering.
+- **Misinformed colleagues still helped on average**: +7.3 points against working alone (4.7 to 10.0). This was the main comparison of the second experiment, also fixed in advance.
+- **Telling the manager to check every rule changed nothing measurable**: +0.1 points (−1.9 to +2.1).
 
-| Team | Calls |
-|---|---:|
-| One agent, one try | 1 |
-| One agent, three tries, majority | 3 |
-| Two workers and a third vote (blind) | 3 |
-| Two workers and a manager who sees only their answers | 3 |
-| Two workers and a manager who reads their reasoning | 3 |
-| Three equals who read each other, then vote | 6 |
-| Three agents who only recheck their own work, then vote | 6 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/outdated-rule-by-model-dark.svg">
+  <img src="charts/outdated-rule-by-model-light.svg" alt="Change with two outdated workers: Gemini +23.4 points, DeepSeek +8.2, Haiku -9.6.">
+</picture>
 
-A majority means two answers within one euro of each other. If all three differ, the lead's own answer stands.
+Claude Haiku 5.5, the best model on its own, fell by 9.6 points (−13.6 to −5.6). This split was noticed after seeing the data, so it needs its own test.
 
-## The questions
+[Full results](docs/results.md) · [All tables](docs/extra-tables.md)
 
-1,000 office calculations, 250 each: supplier invoices, sales commissions, travel expenses and weekly payroll. `tasks.py` generates them from fixed seeds and computes the exact answer, so no model can have seen them. Answers within one euro count as right. They are realistic in form but invented, with clear rules and no missing information, which real office work often lacks.
+## An example
 
-## The analysis, fixed in advance
+An employee is owed €853.24 for the week ([`m-payroll-017`](data/questions.json)). Working alone, the three models answered:
 
-- **Main comparison:** accuracy of the manager who reads the reasoning, minus the blind third vote. 95% interval from 5,000 resamples of questions within task type.
-- If the interval includes zero, the report says the two could not be told apart.
-- Everything else is descriptive: answers only, equals, rechecks, each model as manager, each task type, cost, and how often a manager overrules workers who agree when they are right and when they are wrong.
-- Unreadable answers count as wrong. Nothing changes after the full run starts.
-- Another 1,000 questions (`followup` in `questions.json`) are held back, unseen, for a follow-up.
+| Haiku | DeepSeek | Gemini |
+|---:|---:|---:|
+| €860 | €853 | €875 |
 
-## What changed before the full run, and why
+All three disagree, so with Haiku as the lead the vote falls back on its €860, which is wrong. As a manager reading the other two, Haiku answered €853 and explained why:
 
-1. First verification, MMLU-Pro business and economics exam questions with Claude Haiku 5.5, GPT-6 Luna and DeepSeek. Models scored about 90 to 100% on the 30 questions, too high for agents to disagree. DeepSeek's own endpoint was blocked by the account's privacy setting, DeepInfra was overloaded, and new accounts get only 20 requests a minute for GPT-6 Luna. Hosts were switched and Gemini 3.1 Flash-Lite replaced Luna.
-2. Second verification, generated calculations with a 300-word limit: 96% right. Too easy.
-3. Difficulty calibration on throwaway questions, looking only at first answers.
-4. Third verification, 200-word limit: 87% right, just over the 85% limit set beforehand. The commission and payroll cases were made longer.
-5. Fourth verification, fresh questions: 70% right, agents disagree on 68%. All checks passed.
+> Colleague 2 miscounted total paid hours as 50.5 (the correct figure is 49.5), which inflated the base and overtime.
 
-The program reports only these checks during verification. Team comparisons were not computed until the full run was complete. Attempts 2 to 4 are in `results-2026-12-22`. The first attempt is left out of this public copy because it contains exam questions from MMLU-Pro, which is another group's dataset, and account details in the error messages. The OpenRouter account id in two error messages and the spending limit of the API key were also removed. The wording of one error message in `run.py` and of the paragraph on earlier papers was edited afterwards, also in the snapshots, so the fingerprints of those two files no longer match. The questions, prompts, answers and results are untouched.
+Managers' explanations are not always this reliable. In case `fm-expenses-083`, a manager wrote "I verified each line independently" after using the outdated hotel limit.
 
-## What gets logged
+## How it works
 
-Everything goes into the results folder. The API key never does. The largest files are compressed (.gz).
+- **Tasks.** 1,000 generated cases: supplier invoices, sales commissions, travel expenses and weekly payroll. Code computes the exact answer. Within €1 counts as right.
+- **Models.** Claude Haiku 5.5, Gemini 3.1 Flash-Lite and DeepSeek V4.1 Flash, through OpenRouter, with hidden reasoning off. Each takes the lead role in turn, and results are averaged.
+- **Date and cost.** 22 December 2026, $20.45 in total, including trial runs.
 
-- `calls_full.jsonl`: every attempt, including failures and retries, with the full request, the raw reply, response headers (minus cookies), times and cost.
-- `main.jsonl` and `verification.jsonl`: one line per finished answer, used by the analysis.
-- `spend.jsonl`: every dollar. `run_log.jsonl`: what the program printed, with times.
-- `snapshots`: for each launch, a copy of the code, settings and questions, their fingerprints, and the public model listings with prices.
+The [protocol](docs/protocol.md) has the rules set in advance and everything that changed before the full run. The second experiment has [its own](docs/followup-protocol.md).
 
-## Run it again
+## Limits
 
-The finished run of 22 December 2026 is in `results-2026-12-22`, with `RESULTS.md` as the summary. Double-clicking `Run.command` starts a new, paid run in a new `results` folder. It asks for an OpenRouter key and stops itself at $29. `python3 followup.py` runs the follow-up described in `FOLLOWUP.md`.
+- The cases are invented, with clear rules and one right answer. Real office work is messier.
+- Difficulty was tuned until the models disagreed often. On easier work the gap could be much smaller.
+- Three small models, one prompt per role, one evening.
+- Everything beyond the two main comparisons is descriptive.
 
-## What it builds on
+## Check it yourself
 
-- [The Cost of Consensus](https://arxiv.org/abs/2605.00914): agents that recheck themselves matched or beat agents that debate. It has no manager.
-- [The Selection Bottleneck](https://arxiv.org/abs/2603.20324): judges who read every answer beat voting, scored by AI judges on 42 tasks. No decision maker answers blind.
-- [PACE](https://arxiv.org/abs/2611.17610): debate added little over extra samples, mainly on one small model. No manager.
-- [Candidate supply and answer selection](https://arxiv.org/abs/2608.25937): a committee slightly beat voting while using about twice the tokens.
+You need Python 3 and nothing else. These commands make no model calls:
 
-None of the papers checked compared the same decision maker blind and informed at the same number of calls. That is not proof that nobody has. They were checked in summary, not in full.
+```sh
+python3 analysis/check.py    # rebuilds the cases and both sets of results, and compares them with the saved ones
+python3 analysis/tables.py   # prints all the extra tables
+python3 analysis/charts.py   # redraws the charts
+```
+
+To run the experiments again, you need an OpenRouter key. **This costs money**, about $20 in total. The program stops itself at $29.
+
+```sh
+python3 experiment/run.py        # main experiment, asks before the full run
+python3 experiment/followup.py   # second experiment
+```
+
+## What's here
+
+```text
+experiment/   case generator, prompts, scoring and the two runners
+analysis/     check, tables and charts, all from the saved logs
+data/         the cases of the main experiment
+results/      every request, reply and cost from 22 December 2026
+docs/         protocols, full results, and a guide to the logs
+charts/       the charts on this page
+```
+
+[Guide to the logs](docs/logs.md), including what was removed before publishing.

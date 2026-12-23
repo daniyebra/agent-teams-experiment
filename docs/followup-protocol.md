@@ -1,4 +1,4 @@
-# Follow-up: does the manager catch a mistake both workers share?
+# Protocol of the second experiment: does the manager catch a mistake both workers share?
 
 Frozen 22 December 2026, after the main result and a 20-question pilot that checked plumbing and cost only.
 

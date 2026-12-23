@@ -24,4 +24,4 @@ Full run, 1000 questions
   Managers, equals and rechecks
   12000/12000 answers, $14.58 spent in total, about 0 min left in this stage   
   Analysing
-Done. Open /tmp/run/results/REPORT.md
+Done. Open results/REPORT.md
