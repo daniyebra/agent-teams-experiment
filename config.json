@@ -1,0 +1,26 @@
+{
+  "models": {
+    "haiku": {
+      "id": "anthropic/claude-haiku-5.5",
+      "provider": "anthropic",
+      "in_per_m": 0.1,
+      "out_per_m": 0.5
+    },
+    "gemini": {
+      "id": "google/gemini-3.1-flash-lite",
+      "provider": "google-vertex",
+      "in_per_m": 0.25,
+      "out_per_m": 1.5
+    },
+    "deepseek": {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "coreweave/fp8",
+      "in_per_m": 0.15,
+      "out_per_m": 0.6
+    }
+  },
+  "budget_usd": 29.0,
+  "max_tokens": 3000,
+  "workers": 24,
+  "base_url": "https://openrouter.ai/api/v1"
+}

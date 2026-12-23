@@ -1,0 +1,225 @@
+{
+ "questions": 1000,
+ "best_single_model": "haiku",
+ "primary": [
+  6.53,
+  5.13,
+  7.97
+ ],
+ "accuracy": {
+  "solo": [
+   76.17,
+   74.7,
+   77.63
+  ],
+  "solo_x3": [
+   83.67,
+   82.37,
+   84.93
+  ],
+  "third_vote": [
+   89.97,
+   88.43,
+   91.47
+  ],
+  "mgr_answers": [
+   81.2,
+   79.87,
+   82.5
+  ],
+  "mgr_reasons": [
+   96.5,
+   95.73,
+   97.23
+  ],
+  "equals": [
+   99.43,
+   98.93,
+   99.83
+  ],
+  "recheck": [
+   94.0,
+   92.8,
+   95.17
+  ]
+ },
+ "single_models": {
+  "haiku": [
+   90.3,
+   88.5,
+   92.1
+  ],
+  "gemini": [
+   58.8,
+   55.8,
+   61.7
+  ],
+  "deepseek": [
+   79.4,
+   76.9,
+   81.9
+  ]
+ },
+ "secondary": {
+  "mgr_answers minus third_vote": [
+   -8.77,
+   -10.67,
+   -6.9
+  ],
+  "mgr_reasons minus mgr_answers": [
+   15.3,
+   13.87,
+   16.77
+  ],
+  "equals minus third_vote": [
+   9.47,
+   7.97,
+   11.0
+  ],
+  "equals minus recheck": [
+   5.43,
+   4.27,
+   6.63
+  ],
+  "mgr_reasons minus solo_x3": [
+   12.83,
+   11.57,
+   14.13
+  ],
+  "third_vote minus solo_x3": [
+   6.3,
+   4.97,
+   7.6
+  ],
+  "solo_x3 minus solo": [
+   7.5,
+   6.47,
+   8.53
+  ],
+  "third_vote minus solo:haiku": [
+   -0.33,
+   -2.07,
+   1.37
+  ],
+  "mgr_reasons minus solo:haiku": [
+   6.2,
+   4.57,
+   7.83
+  ],
+  "equals minus solo:haiku": [
+   9.13,
+   7.33,
+   10.9
+  ]
+ },
+ "by_manager": {
+  "haiku": [
+   3.2,
+   1.4,
+   5.0
+  ],
+  "gemini": [
+   8.5,
+   6.3,
+   10.7
+  ],
+  "deepseek": [
+   7.9,
+   5.7,
+   10.1
+  ]
+ },
+ "by_subject": {
+  "commission": [
+   12.53,
+   9.2,
+   16.0
+  ],
+  "expenses": [
+   6.4,
+   3.47,
+   9.47
+  ],
+  "invoice": [
+   1.73,
+   -0.27,
+   3.87
+  ],
+  "payroll": [
+   5.47,
+   2.8,
+   8.4
+  ]
+ },
+ "cost_per_1000_questions": {
+  "solo": 0.531,
+  "solo_x3": 1.573,
+  "third_vote": 1.594,
+  "mgr_answers": 1.621,
+  "mgr_reasons": 1.748,
+  "equals": 3.89,
+  "recheck": 3.318
+ },
+ "by_state": {
+  "workers agree, right": {
+   "cases": 1732,
+   "solo": 75.7,
+   "third_vote": 100.0,
+   "mgr_answers": 79.3,
+   "mgr_reasons": 99.5
+  },
+  "workers agree, wrong": {
+   "cases": 7,
+   "solo": 100.0,
+   "third_vote": 0.0,
+   "mgr_answers": 71.4,
+   "mgr_reasons": 57.1
+  },
+  "workers split, neither right": {
+   "cases": 156,
+   "solo": 78.8,
+   "third_vote": 78.8,
+   "mgr_answers": 81.4,
+   "mgr_reasons": 77.6
+  },
+  "workers split, one right": {
+   "cases": 1105,
+   "solo": 76.4,
+   "third_vote": 76.4,
+   "mgr_answers": 84.2,
+   "mgr_reasons": 94.8
+  }
+ },
+ "override": {
+  "haiku": {
+   "overrides workers who agree and are right": [
+    1,
+    472
+   ],
+   "overrides workers who agree and are wrong": [
+    4,
+    5
+   ]
+  },
+  "gemini": {
+   "overrides workers who agree and are right": [
+    5,
+    728
+   ],
+   "overrides workers who agree and are wrong": [
+    0,
+    1
+   ]
+  },
+  "deepseek": {
+   "overrides workers who agree and are right": [
+    3,
+    532
+   ],
+   "overrides workers who agree and are wrong": [
+    0,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+Key works. Limit on the key: [removed]. This program's own limit: $29.00. Spent so far: $5.21.
+Verification run, 40 questions kept apart from the real ones
+  First answers
+  Managers, equals and rechecks
+Verification
+  PASS  haiku: answers readable (100%, need 97%)
+  PASS  haiku: cut short (0.0%, allow 2%)
+  PASS  haiku: hidden reasoning off (0% of replies used it, allow 2%)
+  PASS  haiku: one model version served ['anthropic/claude-haiku-5.5']
+  PASS  gemini: answers readable (100%, need 97%)
+  PASS  gemini: cut short (0.0%, allow 2%)
+  PASS  gemini: hidden reasoning off (0% of replies used it, allow 2%)
+  PASS  gemini: one model version served ['google/gemini-3.1-flash-lite']
+  PASS  deepseek: answers readable (100%, need 97%)
+  PASS  deepseek: cut short (0.0%, allow 2%)
+  PASS  deepseek: hidden reasoning off (0% of replies used it, allow 2%)
+  PASS  deepseek: one model version served ['deepseek/deepseek-v4.1-flash-1214']
+  PASS  agents disagree on some questions (68%, need 25%)
+  PASS  questions neither trivial nor hopeless (70% right, need 40 to 85%)
+  PASS  projected total $19.43 including 15% margin (limit $29.00)
+Full run, 1000 questions
+  First answers
+  3252/3252 answers, $6.80 spent in total, about 0 min left in this stage   
+  Managers, equals and rechecks
+  12000/12000 answers, $14.58 spent in total, about 0 min left in this stage   
+  Analysing
+Done. Open /tmp/run/results/REPORT.md
